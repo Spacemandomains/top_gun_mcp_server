@@ -9,6 +9,7 @@ import {
   paymentHeaderValue,
   type GateRoute,
 } from "../../../src/lib/x402gate.js";
+import { logPayment } from "../../../src/lib/payment-log.js";
 
 const RESOURCE = "https://top-gun-mcp-server.vercel.app/api/v1/quick-check";
 const REALM = "top-gun-mcp-server.vercel.app";
@@ -146,6 +147,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(502).json({ error: "settlement_failed", message: settled.reason });
     }
     res.setHeader("PAYMENT-RESPONSE", settled.header);
+    await logPayment(payHeader, "top-gun/quick-check", 0.50, verified.payer);
     return res.status(200).json(result);
   }
 
