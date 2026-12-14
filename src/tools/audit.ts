@@ -3,14 +3,14 @@ import { runAudit } from "../lib/audit.js";
 import { verifyStripeSession, buildPaymentRequired } from "../lib/payment.js";
 import type { AuditResult } from "../lib/types.js";
 
-export const AUDIT_PRICE_CENTS = 150; // $1.50
+export const AUDIT_PRICE_CENTS = 10; // $0.10
 
 export const AuditInputSchema = z.object({
   query: z.string().min(1).describe("Brand name, company, or product to audit"),
   paymentToken: z
     .string()
     .optional()
-    .describe("Stripe session ID from a completed $1.50 USDC payment"),
+    .describe("Stripe session ID from a completed $0.10 USDC payment"),
 });
 
 export type AuditInput = z.infer<typeof AuditInputSchema>;
@@ -21,7 +21,7 @@ export async function handleAuditTool(input: AuditInput): Promise<string> {
   const walletAddress = process.env["USDC_WALLET_ADDRESS"];
 
   if (!input.paymentToken) {
-    return formatPaymentRequired(buildPaymentRequired(paymentUrl, "1.50", walletAddress));
+    return formatPaymentRequired(buildPaymentRequired(paymentUrl, "0.10", walletAddress));
   }
 
   const isPaid = await verifyStripeSession(input.paymentToken, stripeSecretKey, AUDIT_PRICE_CENTS);
@@ -29,7 +29,7 @@ export async function handleAuditTool(input: AuditInput): Promise<string> {
     return [
       "Payment token is invalid, unpaid, or was issued for a lower-priced tier.",
       "",
-      `Complete the $1.50 payment at: ${paymentUrl}`,
+      `Complete the $0.10 payment at: ${paymentUrl}`,
       "Then retry with the Stripe session ID as `paymentToken`.",
     ].join("\n");
   }

@@ -134,25 +134,25 @@ function generateQuickTips(query: string, score: number, citations: Citation[]):
   if (score < 25) {
     return [
       `"${query}" has minimal LLM visibility. Start with a Wikipedia page and a Product Hunt listing.`,
-      "Run a full audit ($1.50) for a complete citation breakdown and prioritized GEO roadmap.",
+      "Run a full audit ($0.10) for a complete citation breakdown and prioritized GEO roadmap.",
     ];
   }
   if (score < 50) {
     const missing = !citedDomains.has("github.com") ? "GitHub" : !citedDomains.has("reddit.com") ? "Reddit" : "high-authority directories";
     return [
       `Moderate presence detected. Boost it by getting listed on ${missing} and Crunchbase.`,
-      "Run a full audit ($1.50) to see all citations and a complete recommendation set.",
+      "Run a full audit ($0.10) to see all citations and a complete recommendation set.",
     ];
   }
   if (score < 75) {
     return [
       `Good visibility for "${query}". Add JSON-LD Organization schema to your site to reinforce it.`,
-      "Run a full audit ($1.50) to identify specific citation gaps and reach estimates.",
+      "Run a full audit ($0.10) to identify specific citation gaps and reach estimates.",
     ];
   }
   return [
     `Strong LLM visibility for "${query}". Keep profiles current and monitor monthly.`,
-    "Run a full audit ($1.50) for a detailed citation report and drift analysis.",
+    "Run a full audit ($0.10) for a detailed citation report and drift analysis.",
   ];
 }
 

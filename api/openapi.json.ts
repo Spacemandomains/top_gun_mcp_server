@@ -27,11 +27,11 @@ const spec = {
         operationId: "geo_quick_check",
         tags: ["Search", "GEO"],
         summary: "Fast GEO-Lens visibility check",
-        description: "Check whether a brand appears in AI search, answer engines, and LLM-style recommendations ($0.50 USDC).",
+        description: "Check whether a brand appears in AI search, answer engines, and LLM-style recommendations ($0.01 USDC).",
         "x-payment-info": {
           protocols: ["x402"],
           pricingMode: "fixed",
-          price: "0.50",
+          price: "0.01",
           currency: "USD",
         },
         requestBody: {
@@ -88,13 +88,13 @@ const spec = {
       },
       get: {
         operationId: "geo_quick_check",
-        summary: "Fast GEO-Lens visibility check showing whether a brand appears in AI search, answer engines, and LLM-style recommendations. Price: $0.50 USDC.",
+        summary: "Fast GEO-Lens visibility check showing whether a brand appears in AI search, answer engines, and LLM-style recommendations. Price: $0.01 USDC.",
         tags: ["brand-visibility", "geo", "ai-search", "llm", "mcp", "ai-servers"],
         "x-payment-info": {
           price: {
             mode: "fixed",
             currency: "USD",
-            amount: "0.500000",
+            amount: "0.10000",
           },
           protocols: [
             {
@@ -102,7 +102,7 @@ const spec = {
                 scheme: "exact",
                 network: "base",
                 asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                maxAmountRequired: "500000",
+                maxAmountRequired: "10000",
                 resource: "https://top-gun-mcp-server.vercel.app/api/v1/quick-check",
               },
             },
@@ -145,7 +145,7 @@ const spec = {
           {
             name: "X-Payment-Token",
             in: "header",
-            description: "Stripe checkout session ID from a completed $0.50 payment",
+            description: "Stripe checkout session ID from a completed $0.01 payment",
             schema: { type: "string" },
           },
         ],
@@ -194,7 +194,7 @@ const spec = {
         "x-payment-info": {
           protocols: ["x402"],
           pricingMode: "fixed",
-          price: "1.50",
+          price: "0.10",
           currency: "USD",
         },
         requestBody: {
@@ -252,13 +252,13 @@ const spec = {
       },
       get: {
         operationId: "audit_brand",
-        summary: "Full TOP GUN GEO-Lens brand visibility audit measuring brand visibility, competitor presence, answer-engine positioning, and LLM recommendation strength. Price: $1.50 USDC.",
+        summary: "Full TOP GUN GEO-Lens brand visibility audit measuring brand visibility, competitor presence, answer-engine positioning, and LLM recommendation strength. Price: $0.10 USDC.",
         tags: ["brand-visibility", "geo", "ai-search", "llm", "mcp", "ai-servers"],
         "x-payment-info": {
           price: {
             mode: "fixed",
             currency: "USD",
-            amount: "1.500000",
+            amount: "1.10000",
           },
           protocols: [
             {
@@ -266,7 +266,7 @@ const spec = {
                 scheme: "exact",
                 network: "base",
                 asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-                maxAmountRequired: "1500000",
+                maxAmountRequired: "100000",
                 resource: "https://top-gun-mcp-server.vercel.app/api/v1/audit",
               },
             },
@@ -309,7 +309,7 @@ const spec = {
           {
             name: "X-Payment-Token",
             in: "header",
-            description: "Stripe checkout session ID from a completed $1.50 payment",
+            description: "Stripe checkout session ID from a completed $0.10 payment",
             schema: { type: "string" },
           },
         ],

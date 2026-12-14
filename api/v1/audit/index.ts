@@ -12,9 +12,9 @@ import { logPayment } from "../../../src/lib/payment-log.js";
 
 const RESOURCE = "https://top-gun-mcp-server.vercel.app/api/v1/audit";
 const REALM = "top-gun-mcp-server.vercel.app";
-const AMOUNT = "1.50";
-const AMOUNT_BASE_UNITS = "1500000"; // $1.50 USDC — 6 decimals
-const AUDIT_PRICE_CENTS = 150;
+const AMOUNT = "0.10";
+const AMOUNT_BASE_UNITS = "100000"; // $0.10 USDC — 6 decimals
+const AUDIT_PRICE_CENTS = 10;
 const USDC_WALLET = "0xea8B7221507d1A0549e1ab96000a54401A7fDaC1";
 
 const INPUT_PROPERTIES: Record<string, unknown> = {
@@ -148,7 +148,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(502).json({ error: "settlement_failed", message: settled.reason });
     }
     res.setHeader("PAYMENT-RESPONSE", settled.header);
-    await logPayment(payHeader, "top-gun/audit", 1.50, verified.payer);
+    await logPayment(payHeader, "top-gun/audit", 0.10, verified.payer);
     return res.status(200).json(result);
   }
 

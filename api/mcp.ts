@@ -13,7 +13,7 @@ function createMcpServer(): McpServer {
     "Quick brand visibility snapshot across LLM-indexed sources. " +
       "Returns a score (0–100), top 3 citation URLs, and 2 quick improvement tips. " +
       "Single-source search (5 results). Costs $0.05 USDC. " +
-      "For full citations, LLM index status, and 6 GEO recommendations use audit_brand ($1.50).",
+      "For full citations, LLM index status, and 6 GEO recommendations use audit_brand ($0.10).",
     {
       query: z
         .string()
@@ -37,7 +37,7 @@ function createMcpServer(): McpServer {
     "audit_brand",
     "Full brand visibility audit across LLM-indexed sources (Brave + Exa, 10 results). " +
       "Returns a visibility score (0–100), score label, top 5 citation URLs, " +
-      "LLM index status, and 6 actionable GEO recommendations. Costs $1.50 USDC. " +
+      "LLM index status, and 6 actionable GEO recommendations. Costs $0.10 USDC. " +
       "For a quick snapshot at $0.05 use geo_quick_check.",
     {
       query: z
@@ -48,7 +48,7 @@ function createMcpServer(): McpServer {
         .string()
         .optional()
         .describe(
-          "Stripe checkout session ID from a completed $1.50 USDC payment. " +
+          "Stripe checkout session ID from a completed $0.10 USDC payment. " +
             "If omitted, the tool returns a payment link instead of audit results."
         ),
     },
@@ -73,10 +73,10 @@ function createMcpServer(): McpServer {
         "| Tool | Cost | What you get |",
         "|------|------|--------------|",
         "| `geo_quick_check` | $0.05 USDC | Score, top 3 citations, 2 quick tips |",
-        "| `audit_brand` | $1.50 USDC | Score, 5 citations, LLM index status, 6 GEO recs |",
+        "| `audit_brand` | $0.10 USDC | Score, 5 citations, LLM index status, 6 GEO recs |",
         "",
         `**Quick Check ($0.05):** ${quickUrl}`,
-        `**Full Audit ($1.50):** ${auditUrl}`,
+        `**Full Audit ($0.10):** ${auditUrl}`,
         `**USDC Wallet:** \`${wallet}\``,
         "",
         "After payment, use the Stripe session ID as `paymentToken` in the relevant tool.",

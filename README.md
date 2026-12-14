@@ -25,13 +25,13 @@ TOP GUN GEO-Lens measures how visible a brand is across the sources that power A
 
 ## MCP Tools
 
-### `geo_audit` — $1.50 USDC
+### `geo_audit` — $0.10 USDC
 
 The full audit. Provide a `brand`, a `query` (or category), and optional `competitors`.
 
 Returns: visibility score, citations, competitor comparison, LLM index status, recommendations.
 
-### `geo_quick_check` — $0.50 USDC
+### `geo_quick_check` — $0.01 USDC
 
 A fast, cheaper signal. Provide a `brand` and `query`.
 
@@ -58,8 +58,8 @@ Each tool call is a paid x402 call on Base mainnet (USDC):
 
 | Tool | Price |
 |------|-------|
-| `geo_quick_check` | $0.50 USDC |
-| `geo_audit` | $1.50 USDC |
+| `geo_quick_check` | $0.01 USDC |
+| `geo_audit` | $0.10 USDC |
 
 Pay-per-call: the agent sends an x402 payment with the request. No subscription, no API key needed to call the tools.
 
@@ -78,12 +78,12 @@ npm start
 | `BRAVE_SEARCH_API_KEY` | Brave Search API key (at least one search key required) |
 | `EXA_API_KEY` | Exa API key |
 | `STRIPE_SECRET_KEY` | Stripe secret key (for payment verification) |
-| `STRIPE_PAYMENT_URL` | Payment link for full audit ($1.50 USDC) |
-| `STRIPE_QUICK_CHECK_PAYMENT_URL` | Payment link for quick check ($0.50 USDC) |
+| `STRIPE_PAYMENT_URL` | Payment link for full audit ($0.10 USDC) |
+| `STRIPE_QUICK_CHECK_PAYMENT_URL` | Payment link for quick check ($0.01 USDC) |
 | `USDC_WALLET_ADDRESS` | USDC wallet address for on-chain payment display |
 | `TOP_GUN_API_URL` | Base URL of the deployed API |
 
-> **Payment model:** A paid call is verified before the tool runs (x402) or via a Stripe payment token (`x-payment-token` header). The user pays $0.50 or $1.50 USDC per call, depending on the tool.
+> **Payment model:** A paid call is verified before the tool runs (x402) or via a Stripe payment token (`x-payment-token` header). The user pays $0.01 or $0.10 USDC per call, depending on the tool.
 
 ## Architecture
 
