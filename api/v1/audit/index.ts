@@ -9,6 +9,7 @@ import {
   type GateRoute,
 } from "../../../src/lib/x402gate.js";
 import { logPayment } from "../../../src/lib/payment-log.js";
+import { AUDIT_DESCRIPTION } from "../../../src/lib/descriptions.js";
 
 const RESOURCE = "https://top-gun-mcp-server.vercel.app/api/v1/audit";
 const REALM = "top-gun-mcp-server.vercel.app";
@@ -29,8 +30,7 @@ const INPUT_PROPERTIES: Record<string, unknown> = {
 
 const ROUTE: GateRoute = {
   resource: RESOURCE,
-  description:
-    "Full TOP GUN GEO-Lens brand visibility audit measuring brand visibility, competitor presence, answer-engine positioning, and LLM recommendation strength.",
+  description: AUDIT_DESCRIPTION,
   amountAtomic: AMOUNT_BASE_UNITS,
   inputExample: { brand: "Nike", query: "best running shoes" },
   inputProperties: INPUT_PROPERTIES,

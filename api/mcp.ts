@@ -12,7 +12,7 @@ function createMcpServer(): McpServer {
     "geo_quick_check",
     "Quick brand visibility snapshot across LLM-indexed sources. " +
       "Returns a score (0–100), top 3 citation URLs, and 2 quick improvement tips. " +
-      "Single-source search (5 results). Costs $0.05 USDC. " +
+      "Single-source search (5 results). Costs $0.01 USDC. " +
       "For full citations, LLM index status, and 6 GEO recommendations use audit_brand ($0.10).",
     {
       query: z
@@ -23,7 +23,7 @@ function createMcpServer(): McpServer {
         .string()
         .optional()
         .describe(
-          "Stripe checkout session ID from a completed $0.05 USDC payment. " +
+          "Stripe checkout session ID from a completed $0.01 USDC payment. " +
             "If omitted, the tool returns a payment link."
         ),
     },
@@ -38,7 +38,7 @@ function createMcpServer(): McpServer {
     "Full brand visibility audit across LLM-indexed sources (Brave + Exa, 10 results). " +
       "Returns a visibility score (0–100), score label, top 5 citation URLs, " +
       "LLM index status, and 6 actionable GEO recommendations. Costs $0.10 USDC. " +
-      "For a quick snapshot at $0.05 use geo_quick_check.",
+      "For a quick snapshot at $0.01 use geo_quick_check.",
     {
       query: z
         .string()
@@ -72,10 +72,10 @@ function createMcpServer(): McpServer {
         "",
         "| Tool | Cost | What you get |",
         "|------|------|--------------|",
-        "| `geo_quick_check` | $0.05 USDC | Score, top 3 citations, 2 quick tips |",
+        "| `geo_quick_check` | $0.01 USDC | Score, top 3 citations, 2 quick tips |",
         "| `audit_brand` | $0.10 USDC | Score, 5 citations, LLM index status, 6 GEO recs |",
         "",
-        `**Quick Check ($0.05):** ${quickUrl}`,
+        `**Quick Check ($0.01):** ${quickUrl}`,
         `**Full Audit ($0.10):** ${auditUrl}`,
         `**USDC Wallet:** \`${wallet}\``,
         "",

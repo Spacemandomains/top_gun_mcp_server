@@ -44,7 +44,7 @@ export async function runAudit(
   return scoreResults(query, allResults);
 }
 
-// Quick check: single source, 5 results — used by the $0.05 geo_quick_check tool
+// Quick check: single source, 5 results — used by the $0.01 geo_quick_check tool
 export async function runQuickCheck(
   query: string,
   config: AuditConfig

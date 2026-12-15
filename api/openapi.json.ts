@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { AUDIT_DESCRIPTION, QUICK_CHECK_DESCRIPTION } from "../src/lib/descriptions.js";
 
 const spec = {
   openapi: "3.1.0",
@@ -27,7 +28,7 @@ const spec = {
         operationId: "geo_quick_check",
         tags: ["Search", "GEO"],
         summary: "Fast GEO-Lens visibility check",
-        description: "Check whether a brand appears in AI search, answer engines, and LLM-style recommendations ($0.01 USDC).",
+        description: QUICK_CHECK_DESCRIPTION,
         "x-payment-info": {
           protocols: ["x402"],
           pricingMode: "fixed",
@@ -88,13 +89,13 @@ const spec = {
       },
       get: {
         operationId: "geo_quick_check",
-        summary: "Fast GEO-Lens visibility check showing whether a brand appears in AI search, answer engines, and LLM-style recommendations. Price: $0.01 USDC.",
+        summary: QUICK_CHECK_DESCRIPTION,
         tags: ["brand-visibility", "geo", "ai-search", "llm", "mcp", "ai-servers"],
         "x-payment-info": {
           price: {
             mode: "fixed",
             currency: "USD",
-            amount: "0.10000",
+            amount: "0.01",
           },
           protocols: [
             {
@@ -190,7 +191,7 @@ const spec = {
         operationId: "audit_brand",
         tags: ["Search", "GEO"],
         summary: "Full GEO-Lens brand visibility audit",
-        description: "Full TOP GUN GEO-Lens brand visibility audit measuring brand visibility, competitor presence, answer-engine positioning, and LLM recommendation strength ($1.00).",
+        description: AUDIT_DESCRIPTION,
         "x-payment-info": {
           protocols: ["x402"],
           pricingMode: "fixed",
@@ -252,13 +253,13 @@ const spec = {
       },
       get: {
         operationId: "audit_brand",
-        summary: "Full TOP GUN GEO-Lens brand visibility audit measuring brand visibility, competitor presence, answer-engine positioning, and LLM recommendation strength. Price: $0.10 USDC.",
+        summary: AUDIT_DESCRIPTION,
         tags: ["brand-visibility", "geo", "ai-search", "llm", "mcp", "ai-servers"],
         "x-payment-info": {
           price: {
             mode: "fixed",
             currency: "USD",
-            amount: "1.10000",
+            amount: "0.10",
           },
           protocols: [
             {

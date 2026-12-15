@@ -10,6 +10,7 @@ import {
   type GateRoute,
 } from "../../../src/lib/x402gate.js";
 import { logPayment } from "../../../src/lib/payment-log.js";
+import { QUICK_CHECK_DESCRIPTION } from "../../../src/lib/descriptions.js";
 
 const RESOURCE = "https://top-gun-mcp-server.vercel.app/api/v1/quick-check";
 const REALM = "top-gun-mcp-server.vercel.app";
@@ -29,8 +30,7 @@ const INPUT_PROPERTIES: Record<string, unknown> = {
 
 const ROUTE: GateRoute = {
   resource: RESOURCE,
-  description:
-    "Fast GEO-Lens visibility check showing whether a brand appears in AI search, answer engines, and LLM-style recommendations.",
+  description: QUICK_CHECK_DESCRIPTION,
   amountAtomic: AMOUNT_BASE_UNITS,
   inputExample: { brand: "Nike", query: "best running shoes" },
   inputProperties: INPUT_PROPERTIES,

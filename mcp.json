@@ -17,7 +17,7 @@
   "tools": [
     {
       "name": "geo_quick_check",
-      "description": "Fast GEO-Lens visibility check showing whether a brand appears in AI search, answer engines, and LLM-style recommendations. Returns a visibility score, top citations, and quick tips. PRICE: $0.01 USDC. To run this tool: 1) Send the user to https://buy.stripe.com/00weVd26i1ALcoA9Nd9MY0f to pay $0.01. 2) Ask for the Stripe session ID they receive after payment. 3) Pass it as paymentToken.",
+      "description": "AI search visibility check (GEO quick check): does your brand show up in AI search and LLM recommendations? Send brand + query (e.g. Nike, 'best running shoes') to check brand visibility in AI answers from live web search citations. Returns score (0-100), label (Strong, Moderate, Weak, Not Found), topCitations (url, title, snippet, source, position), quickTips and checkedAt. Fast GEO / answer-engine optimization (AEO) brand check. $0.01 per call, no API key; errors are not charged. To run this tool: 1) Send the user to https://buy.stripe.com/00weVd26i1ALcoA9Nd9MY0f to pay $0.01. 2) Ask for the Stripe session ID they receive after payment. 3) Pass it as paymentToken.",
       "input_schema": {
         "type": "object",
         "required": ["brand", "query"],
@@ -34,7 +34,7 @@
     },
     {
       "name": "audit_brand",
-      "description": "Full TOP GUN GEO-Lens brand visibility audit measuring brand visibility, competitor presence, answer-engine positioning, and LLM recommendation strength. Returns score, citations, LLM index status, and recommendations. PRICE: $0.10 USDC. To run this tool: 1) Send the user to https://buy.stripe.com/4gMfZh26i5R1dsE1gH9MY05 to pay $0.10. 2) Ask for the Stripe session ID they receive after payment. 3) Pass it as paymentToken.",
+      "description": "GEO audit and AI search visibility audit: full brand visibility audit for AI search, answer engines and LLM recommendations - does your brand get cited in AI answers? Send brand + query; searches Brave and Exa (up to 20 results, deduped) and returns score (0-100), label, citations (url, title, snippet, source, position), llmIndexStatus (braveIndexed, exaIndexed, estimatedReach), up to 6 recommendations and searchedAt. Deep GEO / AEO audit. $0.10 per call, no API key; errors are not charged. To run this tool: 1) Send the user to https://buy.stripe.com/4gMfZh26i5R1dsE1gH9MY05 to pay $0.10. 2) Ask for the Stripe session ID they receive after payment. 3) Pass it as paymentToken.",
       "input_schema": {
         "type": "object",
         "required": ["brand", "query"],
