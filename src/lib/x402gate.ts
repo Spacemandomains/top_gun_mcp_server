@@ -63,6 +63,10 @@ function getServer(): Promise<x402ResourceServer> {
 export interface GateRoute {
   resource: string;
   description: string;
+  /** Bazaar discovery: service name shown in catalogs (max 32 chars). */
+  serviceName: string;
+  /** Bazaar discovery: search tags (max 5, each max 32 chars). */
+  tags: string[];
   amountAtomic: string;
   inputExample: Record<string, unknown>;
   inputProperties: Record<string, unknown>;
@@ -106,6 +110,8 @@ export async function buildChallenge(route: GateRoute): Promise<Challenge> {
     {
       url: route.resource,
       description: route.description,
+      serviceName: route.serviceName,
+      tags: route.tags,
       mimeType: "application/json",
     },
     `Payment required: this call costs $${(Number(route.amountAtomic) / 1_000_000).toFixed(2)} USDC.`,

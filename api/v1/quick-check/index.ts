@@ -31,6 +31,13 @@ const INPUT_PROPERTIES: Record<string, unknown> = {
 const ROUTE: GateRoute = {
   resource: RESOURCE,
   description: QUICK_CHECK_DESCRIPTION,
+  serviceName: "Top Gun GEO-Lens",
+  tags: [
+    "ai visibility",
+    "brand visibility in ai",
+    "llm visibility score",
+    "ai search visibility check",
+  ],
   amountAtomic: AMOUNT_BASE_UNITS,
   inputExample: { brand: "Nike", query: "best running shoes" },
   inputProperties: INPUT_PROPERTIES,
